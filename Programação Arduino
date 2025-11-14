@@ -1,0 +1,47 @@
+const int T1_Alto = 2;
+const int T1_Baixo  = 3;
+const int T2_Alto = 4;
+const int T2_Baixo  = 5;
+
+const int A2_LED = 9;
+bool A2_Estado = 0;
+const int A1_LED = 10;
+bool A1_Estado = 0;
+const int B0_BOMBA = 11;
+bool B0_Estado = 0;
+
+bool SA;
+bool SB;
+bool SC;
+bool SD;
+
+void setup() {
+  pinMode(T1_Baixo, INPUT);
+  pinMode(T1_Alto, INPUT);
+  pinMode(T2_Baixo, INPUT);
+  pinMode(T2_Alto, INPUT);
+
+  pinMode(A2_LED, OUTPUT);
+  pinMode(A1_LED, OUTPUT);
+  pinMode(B0_BOMBA, OUTPUT);
+
+  digitalWrite(A2_LED, LOW);
+  digitalWrite(A1_LED, LOW);
+  digitalWrite(B0_BOMBA, LOW);
+  Serial.begin (9600);
+}
+
+void loop() {
+  SB = digitalRead(T1_Baixo);
+  SA = digitalRead(T1_Alto);
+  SD = digitalRead(T2_Baixo);
+  SC = digitalRead(T2_Alto);
+  
+  A1_Estado = (SB && !SC && !SD) || (!SA && !SB && SD) || (!SA && !SB && !SC) ;
+  digitalWrite(A1_LED, A1_Estado);
+  
+  A2_Estado = (SC && !SD) || (SA && !SB);
+  digitalWrite(A2_LED, A2_Estado);
+  
+  B0_Estado = SB && !SC;
+  digitalWrite(B0_BOMBA, B0_Estado);
